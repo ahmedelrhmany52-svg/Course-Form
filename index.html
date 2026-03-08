@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إحالة كورس الدخل الذكي</title>
+    <style>
+        /* التنسيقات لجعل الصفحة تشبه نماذج جوجل الاحترافية */
+        body { 
+            background-color: #f0ebf8; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            padding: 20px; 
+            margin: 0;
+        }
+        .form-container { max-width: 640px; margin: 0 auto; }
+        
+        .card { 
+            background: white; 
+            border-radius: 8px; 
+            border: 1px solid #dadce0; 
+            margin-bottom: 12px; 
+            padding: 24px; 
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .header-card { 
+            border-top: 10px solid #673ab7; 
+        }
+
+        h1 { font-size: 32px; margin: 0 0 10px 0; color: #202124; }
+        p { font-size: 14px; color: #202124; margin-bottom: 15px; }
+
+        .question-title { 
+            font-size: 16px; 
+            font-weight: 500; 
+            margin-bottom: 15px; 
+            color: #202124; 
+        }
+
+        .img-container { text-align: center; margin-bottom: 20px; }
+        .img-container img { 
+            max-width: 100%; 
+            border-radius: 4px; 
+            border: 1px solid #eee;
+        }
+
+        input[type="text"] { 
+            width: 100%; 
+            padding: 10px 0; 
+            border: none; 
+            border-bottom: 1px solid #ddd; 
+            outline: none; 
+            font-size: 16px; 
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus { border-bottom: 2px solid #673ab7; }
+
+        .btn-submit { 
+            background-color: #673ab7; 
+            color: white; 
+            border: none; 
+            padding: 10px 24px; 
+            border-radius: 4px; 
+            font-size: 14px; 
+            font-weight: 500; 
+            cursor: pointer; 
+            display: inline-block;
+        }
+
+        .btn-submit:hover { background-color: #512da8; }
+        
+        /* علامة النجمة للمطلوب */
+        .required { color: #d93025; margin-right: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <div class="card header-card">
+            <h1>تقييم كورس مصادر الدخل عبر الإنترنت</h1>
+            <p>برجاء إدخال البيانات بدقة لتفعيل نظام الإحالة والمكافآت.</p>
+            <div style="font-size: 12px; color: #70757a; border-top: 1px solid #eee; pt: 10px;">
+                ahmedelrhmany52@gmail.com <span style="color: #1a73e8; cursor: pointer;">تبديل الحساب</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="question-title">اسمك الثلاثي (الطالب) <span class="required">*</span></div>
+            <div class="img-container">
+                <img src="unnamed(1).jpg" alt="اسم الطالب">
+            </div>
+            <input type="text" id="traineeName" placeholder="إجابتك" required>
+        </div>
+
+        <div class="card">
+            <div class="question-title">اسم الشخص الذي دعاك (الداعي) <span class="required">*</span></div>
+            <div class="img-container">
+                <img src="unnamed(2).jpg" alt="اسم الداعي">
+            </div>
+            <input type="text" id="inviterName" placeholder="اكتب اسم الشخص الذي دعاك للدورة" required>
+        </div>
+
+        <div style="text-align: right; margin-top: 20px;">
+            <button class="btn-submit" onclick="startSystem()">إرسال البيانات</button>
+        </div>
+        
+        <p style="text-align: center; color: #70757a; font-size: 12px; margin-top: 20px;">
+            لا ترسل كلمات المرور عبر نماذج Google مطلقًا.
+        </p>
+    </div>
+
+    <script>
+        // قاعدة بيانات الداعين المعدلة برقمك الجديد
+        const referralDB = {
+            "الرحماني": "201277978219", // رقمك الثاني الذي طلبته
+            "محمد رامي": "201026333333",
+            "أحمد عثمان": "201026313700"
+        };
+
+        // الأرقام الأساسية
+        const adminPhone = "201026313700"; // رقمك الأساسي (الإدارة)
+        const coachPhone = "201147369563"; // رقم الكوتش عبدالرحمن
+
+        function startSystem() {
+            const trainee = document.getElementById('traineeName').value.trim();
+            const inviter = document.getElementById('inviterName').value.trim();
+
+            if (trainee === "" || inviter === "") {
+                alert("برجاء ملء جميع الخانات المطلوبة!");
+                return;
+            }
+
+            const inviterPhone = referralDB[inviter];
+
+            if (inviterPhone) {
+                alert("جاري إرسال الإشعارات لجميع الأطراف...");
+
+                // 1. رسالة لك (الإدارة)
+                const msgAdmin = `إشعار جديد: سجل الطالب (${trainee}) عن طريق الداعي (${inviter}).`;
+                window.open(`https://wa.me/${adminPhone}?text=${encodeURIComponent(msgAdmin)}`, '_blank');
+
+                // 2. رسالة للكوتش (بعد 3 ثوانٍ)
+                setTimeout(() => {
+                    const msgCoach = `كوتش عبدالرحمن، فيه طالب جديد سجل: ${trainee} تبع الداعي: ${inviter}`;
+                    window.open(`https://wa.me/${coachPhone}?text=${encodeURIComponent(msgCoach)}`, '_blank');
+                }, 3000);
+
+                // 3. رسالة للداعي (رقمك الثاني في حالة تجربة "الرحماني") (بعد 6 ثوانٍ)
+                setTimeout(() => {
+                    const msgInviter = `يا ${inviter}، مبروك! سجل الطالب (${trainee}) من خلال رابطك بنجاح.`;
+                    window.open(`https://wa.me/${inviterPhone}?text=${encodeURIComponent(msgInviter)}`, '_blank');
+                }, 6000);
+
+            } else {
+                // لو الداعي غير مسجل، يبعت رسالة للإدارة فقط
+                alert("اسم الداعي غير موجود في القائمة، سيتم إرسال إشعار للإدارة فقط.");
+                const msgUnknown = `تنبيه: سجل طالب جديد (${trainee}) باسم داعي غير مسجل (${inviter})`;
+                window.open(`https://wa.me/${adminPhone}?text=${encodeURIComponent(msgUnknown)}`, '_blank');
+            }
+        }
+    </script>
+</body>
+</html>
